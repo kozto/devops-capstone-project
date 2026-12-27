@@ -94,6 +94,14 @@ class TestAccountService(TestCase):
         for key, value in headers.items():
             self.assertEqual(resp.headers.get(key), value)
 
+    def test_cors_security(self):
+        """It should return a CORS header"""
+        response = self.client.get("/", environ_overrides=HTTPS_ENVIRON)
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(
+            response.headers.get("Access-Control-Allow-Origin"), "*"
+        )
+
     def test_health(self):
         """It should be healthy"""
         resp = self.client.get("/health")
