@@ -1,4 +1,4 @@
-# devops-capstone-project
+# DevOps Capstone Project
 
 ![Estado de la construcción](https://github.com/kozto/devops-capstone-project/actions/workflows/ci-build.yaml/badge.svg)
 
